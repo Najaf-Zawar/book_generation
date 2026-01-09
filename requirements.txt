@@ -1,0 +1,10 @@
+supabase>=2.0.0
+openai>=1.0.0
+python-dotenv>=1.0.0
+gspread>=5.0.0
+pandas>=2.0.0
+pytest>=7.0.0
+duckduckgo-search>=5.0.0
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9

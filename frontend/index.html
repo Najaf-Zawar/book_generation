@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Book Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1 class="logo">BookGen <span class="accent">AI</span></h1>
+            <nav>
+                <button onclick="showSection('new-project')" class="nav-btn active">New Project</button>
+                <div id="project-list" class="scroller">
+                    <!-- Projects populated here -->
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- New Project View -->
+            <section id="new-project" class="view-section">
+                <h2>Start a New Book</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label>Book Title</label>
+                        <input type="text" id="input-title" placeholder="e.g. The Future of AI">
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Notes / Theme</label>
+                        <textarea id="input-notes"
+                            placeholder="e.g. Focus on automation, robotics, and the economic shifts..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="createBook()">Start Generation</button>
+                    <p class="status-msg" id="create-status"></p>
+                </div>
+            </section>
+
+            <!-- Active Project View -->
+            <section id="active-project" class="view-section hidden">
+                <header class="project-header">
+                    <h2 id="current-book-title">Loading...</h2>
+                    <span class="badge" id="current-book-status">STATUS</span>
+                </header>
+
+
+                <div class="dashboard-stack">
+
+                    <!-- Stage 1: Outline -->
+                    <div class="card outline-card">
+                        <h3>📋 Stage 1: Outline Generation</h3>
+                        <div id="outline-status-area">
+                            <p>Status: <span id="outline-state">...</span></p>
+                        </div>
+                        <div id="outline-content" class="code-block hidden"></div>
+
+                        <div id="outline-actions" class="actions hidden">
+                            <button class="btn-success" onclick="reviewOutline(true)">✅ Approve & Continue to
+                                Chapters</button>
+                            <button class="btn-danger" onclick="reviewOutline(false)">🔄 Regenerate Outline (Add Notes
+                                Below)</button>
+                        </div>
+                        <textarea id="outline-feedback" class="hidden"
+                            placeholder="Add feedback for outline regeneration..."></textarea>
+                    </div>
+
+                    <!-- Stage 2: Chapters -->
+                    <div class="card chapters-card">
+                        <h3>✍️ Stage 2: Chapter Generation</h3>
+                        <div class="chapter-controls">
+                            <button class="btn-primary" onclick="generateNextChapter()">Generate Next Chapter</button>
+                            <button class="btn-secondary" onclick="generateAllChapters()"
+                                style="margin-left: 10px;">Generate All Remaining</button>
+                        </div>
+                        <div id="chapter-list" class="chapter-list">
+                            <!-- Chapters loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Export -->
+                    <!-- <div class="card export-card">
+                        <h3>📥 Stage 3: Export Book</h3>
+                        <button class="btn-secondary" onclick="exportBook()">💾 Download Complete Book (.md)</button>
+                        <pre id="export-preview" class="hidden"></pre>
+                    </div> -->
+                    <div class="card export-card">
+                        <h3>📥 Stage 3: Export Book</h3>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-secondary" onclick="exportBook()">💾 Download Complete Book
+                                (.md)</button>
+                            <button class="btn-primary" onclick="viewBook()">👁️ View Book</button>
+                        </div>
+                        <div id="book-preview" class="book-preview-container hidden">
+                            <div class="book-preview-header">
+                                <h4>📖 Book Preview</h4>
+                                <button class="btn-close" onclick="closeBookPreview()">✕</button>
+                            </div>
+                            <div id="book-preview-content" class="book-preview-content"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
